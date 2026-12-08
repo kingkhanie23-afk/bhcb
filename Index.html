@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangladesh Hand Cricket Board (BHCB)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f7f6;
+      color: #1b262c;
+      line-height: 1.6;
+    }
+    header {
+      background-color: #006a4e;
+      color: #ffffff;
+      padding: 25px 15px;
+      text-align: center;
+    }
+    nav {
+      background-color: #16423c;
+      padding: 12px;
+      text-align: center;
+    }
+    nav a, .menu-toggle-btn {
+      color: #ffffff;
+      text-decoration: none;
+      margin: 5px 10px;
+      font-weight: bold;
+      display: inline-block;
+    }
+    .menu-toggle-btn {
+      background-color: #006a4e;
+      border: 1px solid #ffffff;
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    #extra-menu-drawer {
+      display: none;
+      background-color: #e6f4ea;
+      border-bottom: 2px solid #006a4e;
+      padding: 12px;
+      text-align: center;
+    }
+    #extra-menu-drawer a {
+      color: #006a4e;
+      font-weight: bold;
+      text-decoration: none;
+      margin: 0 12px;
+    }
+    main {
+      max-width: 950px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+    section {
+      background: #ffffff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+    .member-card, .player-card, .candidate-box, .info-box, .news-card, .match-card {
+      border: 1px solid #d9e2ec;
+      padding: 14px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      background-color: #fafcfb;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background-color: #ffffff;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #006a4e;
+      color: #ffffff;
+    }
+    .btn {
+      display: inline-block;
+      background-color: #25d366;
+      color: #000000;
+      padding: 9px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 8px;
+      margin-right: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .btn-primary {
+      background-color: #006a4e;
+      color: #ffffff;
+    }
+    .btn-danger {
+      background-color: #b00020;
+      color: #ffffff;
+    }
+    .google-signin-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+      color: #1b262c;
+      border: 1px solid #94a3b8;
+      border-left: 5px solid #006a4e;
+      padding: 12px 20px;
+      margin: 6px 8px 6px 0;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+    .google-signin-btn:hover {
+      background-color: #f0fdf4;
+      border-color: #006a4e;
+    }
+    #google-account-list {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      background-color: #f8fafc;
+      max-width: 560px;
+    }
+    .account-choice-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background-color: #ffffff;
+      color: #1b262c;
+      border: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .account-choice-btn:hover {
+      background-color: #e6f4ea;
+      border-color: #006a4e;
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    label.field-label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    input[type="text"], input[type="email"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 10px;
+      box-sizing: border-box;
+      border: 1px solid #bcccdc;
+      border-radius: 4px;
+      font-size: 15px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+    .checkbox-row label {
+      font-weight: bold;
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+    #leader-panel {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #e6f4ea;
+      border: 1px solid #006a4e;
+      border-radius: 6px;
+    }
+    #admin-voting-controls {
+      display: none;
+      margin-top: 15px;
+      padding: 15px;
+      background-color: #f0f7f4;
+      border: 1px solid #16423c;
+      border-radius: 6px;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #16423c;
+      color: #ffffff;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Bangladesh Hand Cricket Board (BHCB)</h1>
+    <p>Official Board Portal, Match Center &amp; T20 Squad</p>
+    <a class="btn" href="https://whatsapp.com/channel/0029Vb95OEtDJ6H8VVFHSZ2g" target="_blank" rel="noopener noreferrer">
+      Join Official WhatsApp Channel
+    </a>
+  </header>
+
+  <nav aria-label="Main Navigation">
+    <button type="button" class="menu-toggle-btn" id="menu-toggle-btn" aria-expanded="false" aria-controls="extra-menu-drawer">
+      Menu
+    </button>
+    <a href="#news-section">News</a>
+    <a href="#points-table-section">Points Table</a>
+    <a href="#match-squads-section">Match Squads</a>
+    <a href="#voting-section">Voting</a>
+    <a href="#voting-members">Voting Members</a>
+    <a href="#squad-players">Squad Players</a>
+    <a href="#login">Leader Login</a>
+    <a href="#announcements">Announcements</a>
+  </nav>
+
+  <div id="extra-menu-drawer" aria-label="Additional Menu Sections">
+    <a href="#about-us">About Us</a>
+    <a href="#faqs">FAQs</a>
+    <a href="#read-us">Read Us</a>
+    <a href="#contact-us">Contact Us</a>
+  </div>
+
+  <main>
+    <section id="news-section">
+      <h2>Latest News</h2>
+      <div id="news-container">
+        <div class="news-card">
+          <h3>Bangladesh Hand Cricket Board (BHCB) Launches Official Match &amp; Squad Portal</h3>
+          <p>Official updates covering our 12 Voting Members, 7 T20 Squad Players, match fixtures, squad announcements, and live standings will be published here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="points-table-section">
+      <h2>Match Points Table</h2>
+      <p>Public standings tracking matches played, wins, losses, and total points:</p>
+      <div style="overflow-x: auto;">
+        <table aria-label="BHCB Match Points Table">
+          <thead>
+            <tr>
+              <th>Team / Board</th>
+              <th>Played (P)</th>
+              <th>Won (W)</th>
+              <th>Lost (L)</th>
+              <th>Points (PTS)</th>
+            </tr>
+          </thead>
+          <tbody id="points-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="match-squads-section">
+      <h2>Match Squads</h2>
+      <div class="match-card">
+        <h3>BHCB T20 Match Squad (7 Squad Players)</h3>
+        <p>13. Shoriful Islam 786 ⭐verified (Samad Memon), 14. Tanzid Hasan 786 ⭐verified (Taha Memon), 15. Mushfiqur Rahim 786 ⭐verified (Nazeer Memon), 16. Towhid Hridoy 786 ⭐verified (Zawar Hussain Sipio), 17. Mashrafe Mortaza 786 ⭐verified (Ammar Memon), 18. Mehidy Hasan Miraz 786 ⭐verified (Gulab), 19. Shakib Al Hasan 786 ⭐verified (Sumera Saeed)</p>
+      </div>
+      <div class="match-card">
+        <h3>BHCB Leadership &amp; Board Roster</h3>
+        <p>Official BHCB board leadership and member roster across 12 Voting Members and 7 T20 Squad Players.</p>
+      </div>
+    </section>
+
+    <section id="voting-section">
+      <h2>Board Voting System</h2>
+      <p id="voting-status-banner" role="status" style="font-weight: bold;"></p>
+
+      <div id="voter-signin-box" class="info-box" style="display: none;">
+        <h3>Voter Sign-In Required</h3>
+        <p>Please enter your full name and email address to sign in before casting your vote:</p>
+        <form id="voter-signin-form">
+          <div class="form-group">
+            <label class="field-label" for="voter-signin-name">Full Name</label>
+            <input type="text" id="voter-signin-name" required placeholder="e.g. Muhammad Saad">
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="voter-signin-email">Email Address</label>
+            <input type="email" id="voter-signin-email" required placeholder="example@gmail.com">
+          </div>
+          <button type="submit" class="btn btn-primary">Sign In to Vote</button>
+        </form>
+        <div id="voter-signin-msg" role="alert" style="margin-top: 8px; font-weight: bold;"></div>
+      </div>
+
+      <div id="voter-voting-area" style="display: none;">
+        <p id="signed-in-voter-info" style="font-weight: bold; color: #006a4e;"></p>
+        <button type="button" class="btn" id="voter-signout-btn" style="background-color: #e2e8f0; margin-bottom: 12px;">
+          Sign Out Voter
+        </button>
+
+        <form id="cast-vote-form">
+          <fieldset class="candidate-box">
+            <legend><strong>Select exactly ONE candidate from the 3 active nominees:</strong></legend>
+            <div id="active-candidates-checkboxes"></div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary">Submit Vote</button>
+        </form>
+        <div id="vote-feedback" role="alert" style="margin-top: 10px; font-weight: bold;"></div>
+        <div id="voter-mail-confirmation" style="margin-top: 10px;"></div>
+      </div>
+    </section>
+
+    <section id="about-us">
+      <h2>About Us</h2>
+      <p>
+        The <strong>Bangladesh Hand Cricket Board (BHCB)</strong> is an organized competitive hand cricket board modeled on established board structures. BHCB coordinates official squad selections, match standings, public announcements, and transparent board governance across 12 Voting Members and 7 T20 Squad Players.
+      </p>
+    </section>
+
+    <section id="faqs">
+      <h2>Frequently Asked Questions (FAQs)</h2>
+      <div class="info-box">
+        <h3>1. When can members cast their vote?</h3>
+        <p>Voting is available whenever the authorized administrator opens a voting session. Signed-in voters can then submit one vote on the active ballot.</p>
+      </div>
+      <div class="info-box">
+        <h3>2. Can a voter select more than one candidate at a time?</h3>
+        <p>No. Only one candidate may be selected per ballot to ensure a single, clear choice for each voter.</p>
+      </div>
+      <div class="info-box">
+        <h3>3. Are live vote counts visible to the public?</h3>
+        <p>No. Vote tallies remain confidential and are restricted to authorized administrative review to preserve fairness and ballot privacy.</p>
+      </div>
+      <div class="info-box">
+        <h3>4. How can members follow official board updates?</h3>
+        <p>Members and supporters can check the News, Points Table, Match Squads, and Announcements sections on this page or join the official WhatsApp Channel using the link at the top of the page.</p>
+      </div>
+    </section>
+
+    <section id="read-us">
+      <h2>Read Us</h2>
+      <p>
+        All board members, squad players, and participants are expected to rely on official BHCB announcements, verified squad lists, and published match standings for board operations. Ballot administration, voting windows, and official board records are managed exclusively by authorized leadership.
+      </p>
+    </section>
+
+    <section id="contact-us">
+      <h2>Contact Us</h2>
+      <p>Connect directly with key BHCB officials on WhatsApp:</p>
+
+      <div class="member-card">
+        <h3>Team Director: Zeeshan Tanha</h3>
+        <p>Display Name: Mustafizur Rahman 786 ⭐verified</p>
+        <p>WhatsApp: +92 328 9797797</p>
+        <a class="btn" href="https://wa.me/923289797797?text=Hello%20Zeeshan%20Tanha" target="_blank" rel="noopener noreferrer">
+          Message Zeeshan Tanha on WhatsApp
+        </a>
+      </div>
+
+      <div class="member-card">
+        <h3>Deputy Director: Aqeel Ahmed Memon</h3>
+        <p>Display Name: Abdur Razzak 786 ⭐verified</p>
+        <p>WhatsApp: +92 314 7521556</p>
+        <a class="btn" href="https://wa.me/923147521556?text=Hello%20Aqeel%20Ahmed%20Memon" target="_blank" rel="noopener noreferrer">
+          Message Aqeel Ahmed Memon on WhatsApp
+        </a>
+      </div>
+
+      <div class="member-card">
+        <h3>Media Manager: Muhammad Hamza Siddiqui</h3>
+        <p>Display Name: Soumya Sarkar 786 ⭐verified</p>
+        <p>WhatsApp: +92 336 6756755</p>
+        <a class="btn" href="https://wa.me/923366756755?text=Hello%20Muhammad%20Hamza%20Siddiqui" target="_blank" rel="noopener noreferrer">
+          Message Muhammad Hamza Siddiqui on WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <section id="voting-members">
+      <h2>Voting Members (1 - 12)</h2>
+
+      <div class="player-card">
+        <h3>1. Shahadat Hossain 786 ⭐verified</h3>
+        <p>Real name: Syed Suhail Abbas Shah Rizvi</p>
+      </div>
+
+      <div class="player-card">
+        <h3>2. Mustafizur Rahman 786 ⭐verified</h3>
+        <p>Real name: Zeeshan Tanha</p>
+      </div>
+
+      <div class="player-card">
+        <h3>3. Litton Kumar Das 786 ⭐verified</h3>
+        <p>Real name: Noman Sarfaraz</p>
+      </div>
+
+      <div class="player-card">
+        <h3>4. Soumya Sarkar 786 ⭐verified</h3>
+        <p>Real name: Muhammad Hamza Siddiqui</p>
+      </div>
+
+      <div class="player-card">
+        <h3>5. Taskin Ahmed 786 ⭐verified</h3>
+        <p>Real name: Asif Baloch</p>
+      </div>
+
+      <div class="player-card">
+        <h3>6. Mehmood ul Hassan 786 ⭐verified</h3>
+        <p>Real name: Muhammad Saad</p>
+      </div>
+
+      <div class="player-card">
+        <h3>7. Tareq Aziz 786 ⭐verified</h3>
+        <p>Real name: Amjad Ali Laghari</p>
+      </div>
+
+      <div class="player-card">
+        <h3>8. Mahedi Hasan 786 ⭐verified</h3>
+        <p>Real name: Yasir Ali Meerani</p>
+      </div>
+
+      <div class="player-card">
+        <h3>9. Tamim Iqbal 786 ⭐verified</h3>
+        <p>Real name: Awais Mari</p>
+      </div>
+
+      <div class="player-card">
+        <h3>10. Hasan Mahmud 786 ⭐verified</h3>
+        <p>Real name: Yusuf Memon</p>
+      </div>
+
+      <div class="player-card">
+        <h3>11. Abdur Razzak 786 ⭐verified</h3>
+        <p>Real name: Aqeel Ahmed Memon</p>
+      </div>
+
+      <div class="player-card">
+        <h3>12. Rubel Hossain 786 ⭐verified</h3>
+        <p>Real name: Abdul Kabeer Mirani</p>
+      </div>
+    </section>
+
+    <section id="squad-players">
+      <h2>T20 Squad Players (13 - 19)</h2>
+
+      <div class="player-card">
+        <h3>13. Shoriful Islam 786 ⭐verified</h3>
+        <p>Real name: Samad Memon</p>
+      </div>
+
+      <div class="player-card">
+        <h3>14. Tanzid Hasan 786 ⭐verified</h3>
+        <p>Real name: Taha Memon</p>
+      </div>
+
+      <div class="player-card">
+        <h3>15. Mushfiqur Rahim 786 ⭐verified</h3>
+        <p>Real name: Nazeer Memon</p>
+      </div>
+
+      <div class="player-card">
+        <h3>16. Towhid Hridoy 786 ⭐verified</h3>
+        <p>Real name: Zawar Hussain Sipio</p>
+      </div>
+
+      <div class="player-card">
+        <h3>17. Mashrafe Mortaza 786 ⭐verified</h3>
+        <p>Real name: Ammar Memon</p>
+      </div>
+
+      <div class="player-card">
+        <h3>18. Mehidy Hasan Miraz 786 ⭐verified</h3>
+        <p>Real name: Gulab</p>
+      </div>
+
+      <div class="player-card">
+        <h3>19. Shakib Al Hasan 786 ⭐verified</h3>
+        <p>Real name: Sumera Saeed</p>
+      </div>
+    </section>
+
+    <section id="login">
+      <h2>Leader Login</h2>
+
+      <button type="button" class="google-signin-btn" id="open-google-picker-btn" aria-expanded="false" aria-controls="google-account-list">
+        Sign in with Google
+      </button>
+
+      <div id="google-account-list" aria-label="Authorized Google Accounts List">
+        <p><strong>Choose an authorized account:</strong></p>
+
+        <button type="button" class="account-choice-btn" data-account-email="gk7636129@gmail.com">
+          gk7636129@gmail.com
+        </button>
+
+        <button type="button" class="account-choice-btn" data-account-email="aqeelmemon149@gmail.com">
+          aqeelmemon149@gmail.com
+        </button>
+
+        <button type="button" class="account-choice-btn" data-account-email="siddiquihamza471@gmail.com">
+          siddiquihamza471@gmail.com
+        </button>
+
+        <hr style="margin: 12px 0;">
+
+        <div class="form-group">
+          <label class="field-label" for="other-google-email">Use Another Google Account</label>
+          <input type="email" id="other-google-email" placeholder="Enter Google email to verify">
+        </div>
+        <button type="button" class="btn btn-primary" id="verify-other-google-btn">Continue</button>
+      </div>
+
+      <div id="login-message" role="alert" style="margin-top: 10px; font-weight: bold;"></div>
+
+      <div id="leader-panel">
+        <h3>Leader Dashboard</h3>
+        <p id="welcome-leader" style="font-weight: bold;"></p>
+
+        <div id="admin-voting-controls">
+          <h4>Admin Controls</h4>
+          <p>Open or close voting, set 3 active candidates, publish news, and update the points table:</p>
+
+          <div style="margin-bottom: 12px;">
+            <button type="button" class="btn btn-primary" id="open-voting-btn">Open Voting</button>
+            <button type="button" class="btn btn-danger" id="close-voting-btn">Close Voting</button>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="cand-1">Candidate 1</label>
+            <select id="cand-1"></select>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="cand-2">Candidate 2</label>
+            <select id="cand-2"></select>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="cand-3">Candidate 3</label>
+            <select id="cand-3"></select>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="save-candidates-btn">Set Active 3 Candidates</button>
+          <div id="admin-vote-msg" role="status" style="margin-top: 10px; font-weight: bold; color: #006a4e;"></div>
+
+          <div style="margin-top: 15px;">
+            <button type="button" class="btn" id="toggle-summary-btn" style="background-color: #e2e8f0;">
+              Show / Hide Confidential Tally &amp; Voter Log
+            </button>
+            <div id="private-tally-box" style="display: none; margin-top: 10px; padding: 10px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px;"></div>
+          </div>
+
+          <hr style="margin: 18px 0;">
+
+          <h4>Publish News &amp; Update Points Table</h4>
+          <div class="form-group">
+            <label class="field-label" for="news-headline-input">News Headline</label>
+            <input type="text" id="news-headline-input" placeholder="e.g. BHCB T20 Match Victory">
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="news-body-input">News Details</label>
+            <textarea id="news-body-input" rows="2" placeholder="Write news details here..."></textarea>
+          </div>
+          <button type="button" class="btn btn-primary" id="add-news-btn">Publish News</button>
+
+          <div class="form-group" style="margin-top: 14px;">
+            <label class="field-label" for="points-team-select">Select Team in Points Table</label>
+            <select id="points-team-select"></select>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="points-played-input">Played (P)</label>
+            <input type="number" id="points-played-input" min="0" value="0">
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="points-won-input">Won (W)</label>
+            <input type="number" id="points-won-input" min="0" value="0">
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="points-lost-input">Lost (L)</label>
+            <input type="number" id="points-lost-input" min="0" value="0">
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="points-pts-input">Points (PTS)</label>
+            <input type="number" id="points-pts-input" min="0" value="0">
+          </div>
+          <button type="button" class="btn btn-primary" id="update-points-btn">Update Points Table</button>
+          <div id="admin-board-msg" role="status" style="margin-top: 10px; font-weight: bold; color: #006a4e;"></div>
+        </div>
+
+        <div class="form-group" style="margin-top: 18px;">
+          <label class="field-label" for="new-announcement">Post New Announcement</label>
+          <textarea id="new-announcement" rows="3" placeholder="Write a new announcement..."></textarea>
+        </div>
+        <button type="button" class="btn btn-primary" id="post-announcement-btn">Publish Announcement</button>
+        <button type="button" class="btn" id="leader-logout-btn" style="background-color: #ccc;">Log Out</button>
+      </div>
+    </section>
+
+    <section id="announcements">
+      <h2>Latest Announcements</h2>
+      <ul id="announcement-list">
+        <li>Official Bangladesh Hand Cricket Board (BHCB) portal and T20 squad roster are now live.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Bangladesh Hand Cricket Board (BHCB). All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const EMAIL_WEBHOOK_URL = "";
+
+      const allRosterNames = [
+        "1. Shahadat Hossain 786 ⭐verified (Syed Suhail Abbas Shah Rizvi)",
+        "2. Mustafizur Rahman 786 ⭐verified (Zeeshan Tanha)",
+        "3. Litton Kumar Das 786 ⭐verified (Noman Sarfaraz)",
+        "4. Soumya Sarkar 786 ⭐verified (Muhammad Hamza Siddiqui)",
+        "5. Taskin Ahmed 786 ⭐verified (Asif Baloch)",
+        "6. Mehmood ul Hassan 786 ⭐verified (Muhammad Saad)",
+        "7. Tareq Aziz 786 ⭐verified (Amjad Ali Laghari)",
+        "8. Mahedi Hasan 786 ⭐verified (Yasir Ali Meerani)",
+        "9. Tamim Iqbal 786 ⭐verified (Awais Mari)",
+        "10. Hasan Mahmud 786 ⭐verified (Yusuf Memon)",
+        "11. Abdur Razzak 786 ⭐verified (Aqeel Ahmed Memon)",
+        "12. Rubel Hossain 786 ⭐verified (Abdul Kabeer Mirani)",
+        "13. Shoriful Islam 786 ⭐verified (Samad Memon)",
+        "14. Tanzid Hasan 786 ⭐verified (Taha Memon)",
+        "15. Mushfiqur Rahim 786 ⭐verified (Nazeer Memon)",
+        "16. Towhid Hridoy 786 ⭐verified (Zawar Hussain Sipio)",
+        "17. Mashrafe Mortaza 786 ⭐verified (Ammar Memon)",
+        "18. Mehidy Hasan Miraz 786 ⭐verified (Gulab)",
+        "19. Shakib Al Hasan 786 ⭐verified (Sumera Saeed)"
+      ];
+
+      // Only authorized accounts provided by the user are allowed to sign in.
+      // Zeeshan Tanha's email can be added here once provided.
+      const authorizedAccountsByEmail = {
+        "gk7636129@gmail.com": {
+          realName: "Muhammad Saad",
+          verifiedName: "Mehmood ul Hassan 786 ⭐verified",
+          isAdmin: false
+        },
+        "aqeelmemon149@gmail.com": {
+          realName: "Aqeel Ahmed Memon",
+          verifiedName: "Abdur Razzak 786 ⭐verified",
+          isAdmin: false
+        },
+        "siddiquihamza471@gmail.com": {
+          realName: "Muhammad Hamza Siddiqui",
+          verifiedName: "Soumya Sarkar 786 ⭐verified",
+          isAdmin: false
+        }
+      };
+
+      const pointsTableData = [
+        { team: "Bangladesh Hand Cricket Board (BHCB)", played: 0, won: 0, lost: 0, pts: 0 },
+        { team: "BHCB T20 Squad", played: 0, won: 0, lost: 0, pts: 0 }
+      ];
+
+      const votingState = {
+        isOpen: false,
+        candidates: [allRosterNames[0], allRosterNames[1], allRosterNames[2]],
+        votes: {},
+        voterEntries: []
+      };
+
+      let signedInVoter = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function renderPointsTable() {
+        const tbody = document.getElementById("points-table-body");
+        const selectEl = document.getElementById("points-team-select");
+        if (!tbody) return;
+
+        tbody.innerHTML = "";
+        pointsTableData.forEach(function (row) {
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td>" + escapeHtml(row.team) + "</td>" +
+            "<td>" + Number(row.played) + "</td>" +
+            "<td>" + Number(row.won) + "</td>" +
+            "<td>" + Number(row.lost) + "</td>" +
+            "<td><strong>" + Number(row.pts) + "</strong></td>";
+          tbody.appendChild(tr);
+        });
+
+        if (selectEl) {
+          const currentVal = selectEl.value;
+          selectEl.innerHTML = "";
+          pointsTableData.forEach(function (row) {
+            const opt = document.createElement("option");
+            opt.value = row.team;
+            opt.textContent = row.team;
+            if (currentVal === row.team) {
+              opt.selected = true;
+            }
+            selectEl.appendChild(opt);
+          });
+        }
+      }
+
+      function addNewsItem() {
+        const titleInput = document.getElementById("news-headline-input");
+        const bodyInput = document.getElementById("news-body-input");
+        const container = document.getElementById("news-container");
+        const msgEl = document.getElementById("admin-board-msg");
+        if (!titleInput || !bodyInput || !container) return;
+
+        const headline = titleInput.value.trim();
+        const details = bodyInput.value.trim();
+        if (!headline || !details) {
+          if (msgEl) msgEl.textContent = "Please enter both a news headline and news details.";
+          return;
+        }
+
+        const card = document.createElement("div");
+        card.className = "news-card";
+        card.innerHTML =
+          "<h3>" + escapeHtml(headline) + "</h3>" +
+          "<p>" + escapeHtml(details) + "</p>";
+
+        container.prepend(card);
+        titleInput.value = "";
+        bodyInput.value = "";
+        if (msgEl) msgEl.textContent = "News published successfully.";
+      }
+
+      function updatePointsTableRow() {
+        const teamSelect = document.getElementById("points-team-select");
+        const playedEl = document.getElementById("points-played-input");
+        const wonEl = document.getElementById("points-won-input");
+        const lostEl = document.getElementById("points-lost-input");
+        const ptsEl = document.getElementById("points-pts-input");
+        const msgEl = document.getElementById("admin-board-msg");
+        if (!teamSelect || !playedEl || !wonEl || !lostEl || !ptsEl) return;
+
+        const selectedTeam = teamSelect.value;
+        const played = Math.max(0, parseInt(playedEl.value, 10) || 0);
+        const won = Math.max(0, parseInt(wonEl.value, 10) || 0);
+        const lost = Math.max(0, parseInt(lostEl.value, 10) || 0);
+        const pts = Math.max(0, parseInt(ptsEl.value, 10) || 0);
+
+        const targetRow = pointsTableData.find(function (item) {
+          return item.team === selectedTeam;
+        });
+
+        if (targetRow) {
+          targetRow.played = played;
+          targetRow.won = won;
+          targetRow.lost = lost;
+          targetRow.pts = pts;
+          renderPointsTable();
+          if (msgEl) msgEl.textContent = "Points table updated successfully.";
+        }
+      }
+
+      function toggleExtraMenu() {
+        const btn = document.getElementById("menu-toggle-btn");
+        const drawer = document.getElementById("extra-menu-drawer");
+        if (!btn || !drawer) return;
+        const isExpanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!isExpanded));
+        drawer.style.display = isExpanded ? "none" : "block";
+      }
+
+      function populateCandidateSelects() {
+        const selects = [
+          document.getElementById("cand-1"),
+          document.getElementById("cand-2"),
+          document.getElementById("cand-3")
+        ];
+        selects.forEach(function (sel, idx) {
+          if (!sel) return;
+          sel.innerHTML = "";
+          allRosterNames.forEach(function (name) {
+            const opt = document.createElement("option");
+            opt.value = name;
+            opt.textContent = name;
+            if (votingState.candidates[idx] === name) {
+              opt.selected = true;
+            }
+            sel.appendChild(opt);
+          });
+        });
+      }
+
+      function handleSingleCandidateCheck(selectedIndex) {
+        const allBoxes = Array.from(document.querySelectorAll('input[name="selectedCandidate"]'));
+        const currentBox = allBoxes[selectedIndex];
+        if (!currentBox) return;
+
+        if (currentBox.checked) {
+          allBoxes.forEach(function (box, idx) {
+            if (idx !== selectedIndex) {
+              box.checked = false;
+            }
+          });
+        }
+      }
+
+      function renderVotingUI() {
+        const banner = document.getElementById("voting-status-banner");
+        const signInBox = document.getElementById("voter-signin-box");
+        const voterArea = document.getElementById("voter-voting-area");
+        const boxContainer = document.getElementById("active-candidates-checkboxes");
+        const signedInInfo = document.getElementById("signed-in-voter-info");
+
+        if (!banner || !signInBox || !voterArea || !boxContainer || !signedInInfo) return;
+
+        if (!votingState.isOpen) {
+          banner.style.color = "#b00020";
+          banner.textContent = "Voting is currently closed. Only the authorized administrator can open voting.";
+          signInBox.style.display = "none";
+          voterArea.style.display = "none";
+          return;
+        }
+
+        banner.style.color = "#006a4e";
+        banner.textContent = "Voting is open. Please sign in first, then select one candidate from the 3 active nominees.";
+
+        if (!signedInVoter) {
+          signInBox.style.display = "block";
+          voterArea.style.display = "none";
+          return;
+        }
+
+        signInBox.style.display = "none";
+        voterArea.style.display = "block";
+        signedInInfo.textContent = "Signed in as: " + signedInVoter.name + " (" + signedInVoter.email + ")";
+        boxContainer.innerHTML = "";
+
+        votingState.candidates.forEach(function (cand, i) {
+          const div = document.createElement("div");
+          div.className = "checkbox-row";
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.id = "vote-cand-" + i;
+          cb.name = "selectedCandidate";
+          cb.value = cand;
+          cb.setAttribute("aria-label", cand + " - single selection only");
+          cb.addEventListener("change", function () {
+            handleSingleCandidateCheck(i);
+          });
+
+          const lbl = document.createElement("label");
+          lbl.htmlFor = "vote-cand-" + i;
+          lbl.textContent = cand;
+
+          div.appendChild(cb);
+          div.appendChild(lbl);
+          boxContainer.appendChild(div);
+        });
+      }
+
+      function setVotingOpen(open) {
+        votingState.isOpen = Boolean(open);
+        if (!votingState.isOpen) {
+          signedInVoter = null;
+        }
+        renderVotingUI();
+        const adminMsg = document.getElementById("admin-vote-msg");
+        if (adminMsg) {
+          adminMsg.textContent = votingState.isOpen
+            ? "Voting is now open."
+            : "Voting is now closed.";
+        }
+      }
+
+      function saveThreeCandidates() {
+        const c1El = document.getElementById("cand-1");
+        const c2El = document.getElementById("cand-2");
+        const c3El = document.getElementById("cand-3");
+        const adminMsg = document.getElementById("admin-vote-msg");
+        if (!c1El || !c2El || !c3El || !adminMsg) return;
+
+        const c1 = c1El.value;
+        const c2 = c2El.value;
+        const c3 = c3El.value;
+
+        if (!c1 || !c2 || !c3 || c1 === c2 || c1 === c3 || c2 === c3) {
+          adminMsg.textContent = "Please select 3 distinct candidates.";
+          return;
+        }
+
+        votingState.candidates = [c1, c2, c3];
+        votingState.votes = { [c1]: 0, [c2]: 0, [c3]: 0 };
+        votingState.voterEntries = [];
+        renderVotingUI();
+        adminMsg.textContent = "Active 3 candidates updated and previous tally reset.";
+      }
+
+      function togglePrivateSummary() {
+        const box = document.getElementById("private-tally-box");
+        if (!box) return;
+        if (box.style.display === "block") {
+          box.style.display			
